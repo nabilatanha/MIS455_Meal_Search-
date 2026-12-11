@@ -1,66 +1,380 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meal Finder</title>
 
+    <meta name="description" content="Discover delicious meals and explore recipes from around the world with Meal Finder.">
+
+    <title>Meal Finder | Discover Delicious Recipes</title>
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
     rel="stylesheet"
     integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
     crossorigin="anonymous">
 
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="site-header">
-        <h2>Welcome to Meal Finder</h2>
-        <p class="tagline">Search recipes from around the world</p>
+    <!-- Navigation Bar -->
+
+    <nav class="site-nav" id="home">
+
+        <div class="container nav-inner">
+
+            <a href="#home" class="brand">
+                <span class="brand-symbol">MF</span>
+                <span>Meal <strong>Finder</strong></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="https://www.themealdb.com/api.php"
+                target="_blank" rel="noopener noreferrer">API</a>
+                <a href="https://github.com/nabilatanha/MIS455_Meal_Search-"
+                target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <header class="hero-section">
+
+        <div class="container hero-inner">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">EXPLORE · SEARCH · COOK</p>
+
+                <h1>
+                    Find Your Next
+                    <span>Favorite Meal</span>
+                </h1>
+
+                <p class="hero-description">
+                    Search for delicious meals and discover
+                    recipes from around the world using
+                    TheMealDB API.
+                </p>
+
+                <div class="hero-underline"></div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="hero-placeholder" id="heroPlaceholder">
+
+                    <div class="plate-art">
+                        <span>MF</span>
+                    </div>
+
+                    <p>Something delicious is waiting</p>
+
+                </div>
+
+                <img
+                    id="heroImage"
+                    class="hero-image"
+                    alt="Featured meal">
+
+            </div>
+
+        </div>
+
     </header>
 
-    <main class="container">
 
-        <section class="search-bar">
+    <!-- Search Section -->
 
-            <input type="text" id="searchInput"
-            class="form-control" placeholder="Enter meal name">
+    <main>
 
-            <label for="resultCount">
-                How many meals do you want to see?
-            </label>
+        <div class="container search-panel-wrap">
 
-            <input type="number" id="resultCount"
-            class="form-control" min="1" step="1" value="5">
+            <section class="search-panel">
 
-            <button type="button" id="searchBtn"
-            class="btn btn-success" onclick="search()">
-                Search
-            </button>
+                <div class="search-input-wrap">
+
+                    <span class="search-icon"></span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search your favorite meal..."
+                        class="form-control"
+                        autocomplete="off">
+
+                </div>
+
+
+                <div class="count-control">
+
+                    <label for="resultCount">Show</label>
+
+                    <input
+                        type="number"
+                        id="resultCount"
+                        class="form-control"
+                        min="1"
+                        step="1"
+                        value="5">
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="searchBtn"
+                    class="btn-search"
+                    onclick="search()">
+
+                    <span class="button-search-icon"></span>
+                    Search
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="showAllBtn"
+                    class="btn-show-all"
+                    onclick="showAllMeals()"
+                    style="display: none;">
+
+                    Show All Results
+
+                </button>
+
+            </section>
+
+        </div>
+
+
+        <!-- Features Section -->
+
+        <section class="features-section" id="about">
+
+            <div class="container features-inner">
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">01</span>
+
+                    <div>
+                        <h3>Explore More Meals</h3>
+                        <p>Discover recipes from around the world.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">02</span>
+
+                    <div>
+                        <h3>Detailed Instructions</h3>
+                        <p>Find cooking instructions for every meal.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <span class="feature-icon">03</span>
+
+                    <div>
+                        <h3>Easy to Use</h3>
+                        <p>Enjoy a simple and responsive experience.</p>
+                    </div>
+
+                </div>
+
+            </div>
 
         </section>
 
-        <section id="resultsContainer" class="results-grid"></section>
 
-        <button type="button" id="showAllBtn"
-        class="show-all-btn btn btn-warning"
-        onclick="showAllMeals()" style="display: none;">
-            Show All Results
-        </button>
+        <!-- Search Results Section -->
+
+        <section class="container results-section" id="resultsSection">
+
+            <div class="results-heading">
+
+                <div>
+
+                    <p class="eyebrow">FRESH IDEAS FOR EVERY TABLE</p>
+
+                    <h2 id="resultsTitle">
+                        Discover Something Delicious
+                    </h2>
+
+                </div>
+
+
+                <span class="result-summary" id="resultSummary">
+                    Ready to search
+                </span>
+
+            </div>
+
+
+            <p class="status-message" id="statusMessage" role="status">
+                Enter a meal name above to explore recipes.
+            </p>
+
+
+            <div
+                id="resultsContainer"
+                class="results-grid row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+
+            </div>
+
+        </section>
 
     </main>
 
+
+    <!-- Instructions Modal -->
+
+    <div
+        class="instruction-modal"
+        id="instructionModal"
+        aria-hidden="true">
+
+        <div
+            class="instruction-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <p class="eyebrow">RECIPE DETAILS</p>
+
+                    <h2 id="modalTitle">Meal Instructions</h2>
+
+                    <span id="modalMealId" class="modal-meal-id"></span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeModalBtn"
+                    class="modal-close"
+                    aria-label="Close">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="modal-instructions"
+                id="modalInstructions">
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    id="modalDoneBtn"
+                    class="btn-search">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
     <footer class="site-footer">
-        <p>Recipes from <a href="https://www.themealdb.com/">TheMealDB</a></p>
-        <p>2026 Meal Finder. All rights reserved.</p>
+
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="brand footer-logo">
+                    <span>Meal <strong>Finder</strong></span>
+                </a>
+
+                <p>
+                    A simple recipe search web application
+                    powered by TheMealDB API.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+
+                <a href="https://www.themealdb.com/"
+                target="_blank" rel="noopener noreferrer">TheMealDB</a>
+
+                <a href="https://github.com/nabilatanha/MIS455_Meal_Search-"
+                target="_blank" rel="noopener noreferrer">GitHub</a>
+
+            </div>
+
+
+            <div class="footer-project">
+
+                <h3>Course Project</h3>
+
+                <p>MIS455 – Web Application Development</p>
+
+                <p>Meal Finder Project</p>
+
+                <p>Data source: TheMealDB</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Meal Finder. All rights reserved.</p>
+
+        </div>
+
     </footer>
 
-   <script src="meal.js"></script>
+
+    <!-- JavaScript -->
+    <script src="meal.js"></script>
 
 </body>
+
 </html>
-
-
