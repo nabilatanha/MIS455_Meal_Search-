@@ -1,0 +1,276 @@
+
+/* General styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f0;
+    color: #333333;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Header */
+
+.site-header {
+    background-color: #285747;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 4px solid #d5a34b;
+}
+
+.site-header h2 {
+    font-size: 32px;
+    margin: 0;
+}
+
+.tagline {
+    margin: 8px 0 0;
+    color: #e5e5d5;
+    font-size: 16px;
+}
+
+/* Main section */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 20px 50px;
+}
+
+/* Search section */
+
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Hide unnecessary line breaks from HTML */
+
+.search-bar br,
+main > br {
+    display: none;
+}
+
+#searchInput {
+    flex: 1 1 250px;
+    max-width: 400px;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+.search-bar label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#resultCount {
+    width: 80px;
+    padding: 11px;
+    font-size: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+#searchInput:focus,
+#resultCount:focus {
+    border-color: #285747;
+    box-shadow: 0 0 4px rgba(40, 87, 71, 0.3);
+}
+
+/* Search button */
+
+#searchBtn {
+    background-color: #285747;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#searchBtn:hover {
+    background-color: #193d30;
+}
+
+/* Meal results */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* Message when there are no results displayed */
+
+.results-grid:empty::before {
+    content: "Search for a meal to see the results here.";
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px 15px;
+    color: #777777;
+    background-color: white;
+    border-radius: 8px;
+}
+
+/* Individual meal card */
+
+.meal-card {
+    position: relative;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.meal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.13);
+}
+
+/* Meal image */
+
+.meal-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+/* Meal information */
+
+.meal-info {
+    padding: 18px;
+}
+
+.meal-title {
+    font-size: 20px;
+    color: #285747;
+    margin: 0 0 12px;
+}
+
+.meal-id {
+    display: inline-block;
+    background-color: #f0f3ed;
+    color: #285747;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.meal-instructions {
+    font-size: 14px;
+    color: #555555;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+/* Show All button */
+
+.show-all-btn {
+    display: block;
+    margin: 30px auto 0;
+    padding: 13px 30px;
+    background-color: #d5a34b;
+    color: #222222;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.show-all-btn:hover {
+    background-color: #bd8b36;
+}
+
+/* Footer */
+
+.site-footer {
+    background-color: #285747;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+.site-footer p {
+    margin: 5px 0;
+}
+
+.site-footer a {
+    color: #f1cb79;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive design for mobile devices */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding: 30px 15px;
+    }
+
+    .site-header h2 {
+        font-size: 26px;
+    }
+
+    main {
+        padding: 20px 15px 35px;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #searchInput {
+        width: 100%;
+        max-width: none;
+    }
+
+    #resultCount {
+        width: 100%;
+    }
+
+    #searchBtn {
+        width: 100%;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

@@ -1,0 +1,66 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Finder</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h2>Welcome to Meal Finder</h2>
+        <p class="tagline">Search recipes from around the world</p>
+    </header>
+
+    <main class="container">
+
+        <section class="search-bar">
+
+            <input type="text" id="searchInput"
+            class="form-control" placeholder="Enter meal name">
+
+            <label for="resultCount">
+                How many meals do you want to see?
+            </label>
+
+            <input type="number" id="resultCount"
+            class="form-control" min="1" step="1" value="5">
+
+            <button type="button" id="searchBtn"
+            class="btn btn-success" onclick="search()">
+                Search
+            </button>
+
+        </section>
+
+        <section id="resultsContainer" class="results-grid"></section>
+
+        <button type="button" id="showAllBtn"
+        class="show-all-btn btn btn-warning"
+        onclick="showAllMeals()" style="display: none;">
+            Show All Results
+        </button>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Recipes from <a href="https://www.themealdb.com/">TheMealDB</a></p>
+        <p>2026 Meal Finder. All rights reserved.</p>
+    </footer>
+
+   <script src="meal.js"></script>
+
+</body>
+</html>
+
+
